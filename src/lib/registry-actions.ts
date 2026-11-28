@@ -5,6 +5,7 @@
 import { getChainId, switchChain, waitForTransactionReceipt, writeContract } from "@wagmi/core";
 import { wagmiConfig } from "./wagmi";
 import { REGISTRY_ADDRESS, REGISTRY_CHAIN, STACKD_REGISTRY_ABI } from "./contract";
+import { getBuilderCodeSuffix } from "./builder-code";
 import { CATEGORIES, type Category } from "./categories";
 
 async function ensureChain() {
@@ -26,6 +27,7 @@ export async function submitLogBuild(cid: string, category: Category): Promise<`
     functionName: "logBuild",
     args: [cid, categoryToIndex(category)],
     chainId: REGISTRY_CHAIN.id,
+    dataSuffix: getBuilderCodeSuffix(),
   });
   await waitForTransactionReceipt(wagmiConfig, { hash, chainId: REGISTRY_CHAIN.id });
   return hash;
@@ -39,6 +41,7 @@ export async function submitActivateFreeze(): Promise<`0x${string}`> {
     functionName: "activateFreeze",
     args: [],
     chainId: REGISTRY_CHAIN.id,
+    dataSuffix: getBuilderCodeSuffix(),
   });
   await waitForTransactionReceipt(wagmiConfig, { hash, chainId: REGISTRY_CHAIN.id });
   return hash;
